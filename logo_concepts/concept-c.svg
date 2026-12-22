@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Concept C: Signal Prism (Rounded tile with 3 stepped bars + 4-point spark) -->
+  <path fill-rule="evenodd" fill="#000000" d="
+    M 64 28
+    H 192
+    A 36 36 0 0 1 228 64
+    V 192
+    A 36 36 0 0 1 192 228
+    H 64
+    A 36 36 0 0 1 28 192
+    V 64
+    A 36 36 0 0 1 64 28
+    Z
+    M 60 72 H 148 V 98 H 60 Z
+    M 60 115 H 196 V 141 H 60 Z
+    M 60 158 H 124 V 184 H 60 Z
+    M 186 58 Q 186 80 208 80 Q 186 80 186 102 Q 186 80 164 80 Q 186 80 186 58 Z
+  "/>
+</svg>

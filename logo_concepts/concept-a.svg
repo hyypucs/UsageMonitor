@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Concept A: Tri-Arc Pulse (3 concentric gauge arcs) -->
+  <!-- Outer arc: 270 deg -->
+  <path d="M 128 24 A 104 104 0 1 1 24 128" fill="none" stroke="#000000" stroke-width="22" stroke-linecap="round"/>
+  <!-- Middle arc: 210 deg -->
+  <path d="M 128 58 A 70 70 0 1 1 67.4 163" fill="none" stroke="#000000" stroke-width="22" stroke-linecap="round"/>
+  <!-- Inner arc: 135 deg -->
+  <path d="M 128 92 A 36 36 0 0 1 153.5 153.5" fill="none" stroke="#000000" stroke-width="22" stroke-linecap="round"/>
+  <!-- Center dot -->
+  <circle cx="128" cy="128" r="10" fill="#000000"/>
+</svg>

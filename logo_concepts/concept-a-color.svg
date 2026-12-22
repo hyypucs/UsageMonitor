@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>UsageMonitor Tri-Arc Pulse App Icon</title>
+  <defs>
+    <linearGradient id="bgGradA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171C38"/>
+      <stop offset="100%" stop-color="#29335E"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded macOS icon tile -->
+  <rect x="16" y="16" width="224" height="224" rx="50" fill="url(#bgGradA)"/>
+  <rect x="16" y="16" width="224" height="224" rx="50" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <!-- Outer arc: 270 deg -->
+  <path d="M 128 46 A 82 82 0 1 1 46 128" fill="none" stroke="#59C7FA" stroke-width="18" stroke-linecap="round"/>
+  <!-- Middle arc: 210 deg -->
+  <path d="M 128 74 A 54 54 0 1 1 81.2 155" fill="none" stroke="#85EB9E" stroke-width="18" stroke-linecap="round"/>
+  <!-- Inner arc: 135 deg -->
+  <path d="M 128 102 A 26 26 0 0 1 146.4 146.4" fill="none" stroke="#FAAD52" stroke-width="18" stroke-linecap="round"/>
+  <!-- Center dot -->
+  <circle cx="128" cy="128" r="8" fill="#FFFFFF"/>
+</svg>

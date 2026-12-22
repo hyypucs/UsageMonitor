@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>UsageMonitor Signal Prism App Icon</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#171C38"/>
+      <stop offset="100%" stop-color="#29335E"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded macOS icon tile -->
+  <rect x="16" y="16" width="224" height="224" rx="50" fill="url(#bgGrad)"/>
+  <rect x="16" y="16" width="224" height="224" rx="50" fill="none" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="2"/>
+  <!-- 3 stepped signal bars -->
+  <rect x="52" y="66" width="96" height="26" rx="13" fill="#59C7FA"/>
+  <rect x="52" y="115" width="152" height="26" rx="13" fill="#85EB9E"/>
+  <rect x="52" y="164" width="72" height="26" rx="13" fill="#FAAD52"/>
+  <!-- 4-point spark -->
+  <path d="M 186 52 Q 186 78 212 78 Q 186 78 186 104 Q 186 78 160 78 Q 186 78 186 52 Z" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <!-- Concept B: U-Meter (Monogram U with negative-space gauge levels) -->
+  <path fill-rule="evenodd" fill="#000000" d="
+    M 48 40
+    H 96
+    V 156
+    A 32 32 0 0 0 160 156
+    V 40
+    H 208
+    V 156
+    A 80 80 0 0 1 48 156
+    Z
+    M 64 56 H 80 V 104 H 64 Z
+    M 176 56 H 192 V 132 H 176 Z
+  "/>
+</svg>
