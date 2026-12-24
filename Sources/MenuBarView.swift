@@ -3,13 +3,18 @@ import SwiftUI
 struct MenuBarView: View {
     @ObservedObject var service: UsageService
     @State private var showSettings = false
-    @State private var showAllProviders = false
+    @State private var expandedProviders: Set<AIProvider> = []
 
-    private let maxCollapsedCount = 4
+    private let compactThreshold = 5
     private let gridColumns = [
         GridItem(.flexible(), spacing: 12, alignment: .top),
         GridItem(.flexible(), spacing: 12, alignment: .top)
     ]
+
+    private var popoverWidth: CGFloat {
+        let base: CGFloat = service.visibleUsages.count <= 1 ? 360 : 520
+        return showSettings ? max(base, 460) : base
+    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -23,40 +28,21 @@ struct MenuBarView: View {
             if visible.isEmpty {
                 emptyStateView
             } else {
-                let displayed = showAllProviders ? visible : Array(visible.prefix(maxCollapsedCount))
-                LazyVGrid(columns: gridColumns, spacing: 12) {
-                    ForEach(displayed) { usage in
-                        providerCard(usage)
+                ViewThatFits(in: .vertical) {
+                    providerRows(visible)
+                    ScrollView {
+                        providerRows(visible)
                     }
+                    .frame(height: 460)
                 }
-
-                if visible.count > maxCollapsedCount {
-                    Button {
-                        withAnimation(.easeInOut(duration: 0.15)) {
-                            showAllProviders.toggle()
-                        }
-                    } label: {
-                        HStack(spacing: 4) {
-                            Spacer()
-                            Text(showAllProviders ? "접기" : "더보기 (+\(visible.count - maxCollapsedCount)개)")
-                                .font(.caption.weight(.medium))
-                            Image(systemName: showAllProviders ? "chevron.up" : "chevron.down")
-                                .font(.caption2)
-                            Spacer()
-                        }
-                        .padding(.vertical, 6)
-                        .background(Color(nsColor: .controlBackgroundColor))
-                        .cornerRadius(6)
-                    }
-                    .buttonStyle(.plain)
-                }
+                .frame(maxHeight: 460)
             }
 
             Divider()
             footerSection
         }
         .padding(16)
-        .frame(width: 520)
+        .frame(width: popoverWidth)
         .background(Color(nsColor: .windowBackgroundColor))
     }
 
@@ -176,8 +162,27 @@ struct MenuBarView: View {
         )
     }
 
-    private func providerCard(_ usage: ProviderUsage) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
+    private func providerRows(_ visible: [ProviderUsage]) -> some View {
+        let compactable = visible.count >= compactThreshold
+        return VStack(alignment: .leading, spacing: 12) {
+            ForEach(Array(stride(from: 0, to: visible.count, by: 2)), id: \.self) { index in
+                HStack(alignment: .top, spacing: 12) {
+                    providerCard(visible[index], compactable: compactable)
+                    if index + 1 < visible.count {
+                        providerCard(visible[index + 1], compactable: compactable)
+                    }
+                }
+                .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private func providerCard(_ usage: ProviderUsage, compactable: Bool) -> some View {
+        let canExpand = compactable && usage.items.count > 1
+        let isExpanded = !canExpand || expandedProviders.contains(usage.provider)
+        let displayedItems = isExpanded ? usage.items : Array(usage.items.prefix(1))
+
+        return VStack(alignment: .leading, spacing: 10) {
             HStack(spacing: 6) {
                 Image(systemName: usage.provider.sfSymbol)
                     .font(.caption.weight(.semibold))
@@ -185,10 +190,20 @@ struct MenuBarView: View {
                 Text(usage.provider.displayName)
                     .font(.subheadline.bold())
                     .foregroundStyle(.primary)
+                    .lineLimit(1)
                 Spacer()
+                if canExpand {
+                    HStack(spacing: 3) {
+                        Text("\(usage.items.count)")
+                            .font(.caption2.monospacedDigit())
+                        Image(systemName: isExpanded ? "chevron.up" : "chevron.down")
+                            .font(.caption2)
+                    }
+                    .foregroundStyle(.secondary)
+                }
             }
 
-            ForEach(usage.items) { item in
+            ForEach(displayedItems) { item in
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(alignment: .firstTextBaseline) {
                         Text(item.title)
@@ -238,13 +253,24 @@ struct MenuBarView: View {
             }
         }
         .padding(12)
-        .frame(maxWidth: .infinity, alignment: .topLeading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(Color(nsColor: .controlBackgroundColor))
         .cornerRadius(10)
         .overlay(
             RoundedRectangle(cornerRadius: 10)
                 .stroke(Color(nsColor: .separatorColor), lineWidth: 0.5)
         )
+        .contentShape(RoundedRectangle(cornerRadius: 10))
+        .onTapGesture {
+            guard canExpand else { return }
+            withAnimation(.easeInOut(duration: 0.15)) {
+                if expandedProviders.contains(usage.provider) {
+                    expandedProviders.remove(usage.provider)
+                } else {
+                    expandedProviders.insert(usage.provider)
+                }
+            }
+        }
     }
 
     private func usageProgressBar(used: Int) -> some View {

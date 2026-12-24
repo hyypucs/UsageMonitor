@@ -23,10 +23,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
 
+        let hostingController = NSHostingController(rootView: MenuBarView(service: service))
+        hostingController.sizingOptions = .preferredContentSize
+
         popover = NSPopover()
-        popover.contentSize = NSSize(width: 520, height: 420)
         popover.behavior = .transient
-        popover.contentViewController = NSHostingController(rootView: MenuBarView(service: service))
+        popover.contentViewController = hostingController
 
         if let button = statusItem.button {
             button.action = #selector(togglePopover)
