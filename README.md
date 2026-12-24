@@ -4,19 +4,24 @@ macOS 상단 메뉴바에서 다양한 AI CLI(Claude Code, AGY, Codex 등)의 �
 
 A lightweight native macOS menu bar app that monitors real-time usage and remaining quotas across multiple AI CLIs (Claude Code, AGY, Codex, etc.).
 
+[한국어](#주요-기능-features) · [English](#english-version)
+
 ---
 
 ## 주요 기능 (Features)
 
 - **메뉴바 상시 표시 (Menu Bar Status)**: 상단 메뉴바에 아이콘과 남은 양(%)을 한눈에 표시합니다. 조회 가능한 CLI가 없으면 `표시안됨`으로 표시됩니다.
-- **2열 카드 상세 팝오버 (2-Column Popover)**: 클릭 시 각 CLI의 남은 양, 사용량 프로그레스 바, 리셋 시간을 깔끔한 2열 카드로 보여줍니다.
+- **적응형 상세 팝오버 (Adaptive Popover)**:
+  - **1개 표시**: 내용에 맞춘 컴팩트 가로 폭(`360pt`)과 단일 풀폭 카드
+  - **2~4개 표시**: `520pt` 2열 균등 높이 카드 (3개일 때는 하단 카드 풀폭 확장)
+  - **5개 이상 표시**: 요약 카드(클릭 시 세부 항목 펼침) 및 `460pt` 초과 시 자동 스크롤
 - **다중 AI CLI 지원 (Multi-CLI Support)**:
   - Claude Code (`claude -p /usage`)
   - AGY CLI (`agy -p /usage`)
   - ChatGPT / Codex (`codex exec /usage`)
   - Gemini CLI, GitHub Copilot, OpenCode CLI, Qwen CLI, GLM CLI, DeepSeek CLI, Kimi CLI
   - *실제로 설치되어 있고 사용량 조회가 가능한 CLI만 자동으로 표시됩니다.*
-- **업체 선택 및 더보기 (Provider Filter & Expand)**: 설정(`⚙️`)에서 표시할 업체를 선택할 수 있으며(기본: 전체), 4개 초과 시 `더보기 / 접기`로 관리합니다.
+- **업체 선택 (Provider Filter)**: 설정(`⚙️`)에서 표시할 업체를 선택할 수 있습니다(기본: 전체).
 - **갱신 주기 & 자동 실행 (Refresh & Launch at Login)**: `30초 / 1분 / 5분` 주기 설정 및 macOS 로그인 시 자동 실행(기본 ON)을 지원합니다.
 
 ---
@@ -62,3 +67,43 @@ swiftc Sources/Models.swift Sources/UsageParser.swift Tests/ParserTests.swift -o
 ├── build.sh                  # 릴리즈 빌드 스크립트
 └── README.md
 ```
+
+---
+
+## English Version
+
+### Features
+
+- **Menu Bar Status**: Displays provider icons and remaining percentages directly in the macOS menu bar (`표시안됨` when no CLI data is available).
+- **Adaptive Detail Popover**:
+  - **1 CLI**: Automatically shrinks to a compact `360pt` width with a full-width card.
+  - **2–4 CLIs**: `520pt` 2-column equal-height card grid (with full-width bottom card when showing 3 CLIs).
+  - **5+ CLIs**: Compact summary cards (click any card to expand all items) with automatic vertical scrolling beyond `460pt`.
+- **Multi-CLI Support**: Claude Code, AGY CLI, ChatGPT / Codex, Gemini CLI, GitHub Copilot, OpenCode CLI, Qwen CLI, GLM CLI, DeepSeek CLI, and Kimi CLI *(only installed CLIs returning valid usage data are displayed)*.
+- **Provider Filter & Controls**: Toggle visible CLIs via settings (`⚙️`), choose refresh interval (`30s / 1m / 5m`), and configure Launch at Login (ON by default).
+
+### Build & Run
+
+- **Requirements**: macOS 13.0+ (Apple Silicon / `arm64`), Xcode Command Line Tools (`swiftc`)
+
+```bash
+# Build & launch app
+chmod +x build.sh
+./build.sh
+open build/UsageMonitor.app
+
+# Run parser tests
+mkdir -p build
+swiftc Sources/Models.swift Sources/UsageParser.swift Tests/ParserTests.swift -o build/ParserTests
+./build/ParserTests
+```
+
+### Project Structure
+
+- `Sources/Models.swift` — Data models & `AIProvider` definitions
+- `Sources/UsageParser.swift` — CLI output parsers & quota sorting
+- `Sources/UsageService.swift` — Background CLI runner, timer & Launch at Login manager
+- `Sources/MenuBarView.swift` — SwiftUI adaptive popover UI
+- `Sources/UsageMonitorApp.swift` — AppKit `NSStatusBar` & `NSPopover` entry point
+- `Tests/ParserTests.swift` — Unit tests for CLI parsers
+- `build.sh` — Release `.app` build script
