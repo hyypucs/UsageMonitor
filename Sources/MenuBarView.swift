@@ -4,6 +4,7 @@ struct MenuBarView: View {
     @ObservedObject var service: UsageService
     @State private var showSettings = false
     @State private var expandedProviders: Set<AIProvider> = []
+    @State private var providersHeight: CGFloat = 180
 
     private let compactThreshold = 5
     private let gridColumns = [
@@ -28,14 +29,20 @@ struct MenuBarView: View {
             if visible.isEmpty {
                 emptyStateView
             } else {
-                ViewThatFits(in: .vertical) {
+                ScrollView(.vertical, showsIndicators: providersHeight > 460) {
                     providerRows(visible)
-                    ScrollView {
-                        providerRows(visible)
-                    }
-                    .frame(height: 460)
+                        .background(
+                            GeometryReader { geo in
+                                Color.clear.preference(key: ProvidersHeightKey.self, value: geo.size.height)
+                            }
+                        )
                 }
-                .frame(maxHeight: 460)
+                .frame(height: min(providersHeight, 460))
+                .onPreferenceChange(ProvidersHeightKey.self) { height in
+                    if height > 0, abs(providersHeight - height) > 0.5 {
+                        providersHeight = height
+                    }
+                }
             }
 
             Divider()
@@ -43,6 +50,7 @@ struct MenuBarView: View {
         }
         .padding(16)
         .frame(width: popoverWidth)
+        .fixedSize(horizontal: false, vertical: true)
         .background(Color(nsColor: .windowBackgroundColor))
     }
 
@@ -328,5 +336,12 @@ struct MenuBarView: View {
         let formatter = DateFormatter()
         formatter.dateFormat = "HH:mm:ss"
         return formatter.string(from: date)
+    }
+}
+
+private struct ProvidersHeightKey: PreferenceKey {
+    static var defaultValue: CGFloat = 0
+    static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
+        value = max(value, nextValue())
     }
 }

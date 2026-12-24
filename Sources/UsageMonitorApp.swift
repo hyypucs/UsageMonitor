@@ -93,6 +93,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         if popover.isShown {
             popover.performClose(nil)
         } else {
+            if let contentVC = popover.contentViewController {
+                contentVC.view.layoutSubtreeIfNeeded()
+                let fitting = contentVC.view.fittingSize
+                if fitting.width > 0, fitting.height > 0 {
+                    popover.contentSize = fitting
+                }
+            }
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             NSApp.activate(ignoringOtherApps: true)
             popover.contentViewController?.view.window?.makeKey()
