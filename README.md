@@ -32,10 +32,13 @@ A lightweight native macOS menu bar app that monitors real-time usage and remain
 - macOS 13.0+ (Apple Silicon / `arm64`)
 - Xcode Command Line Tools (`swiftc`)
 
-### 릴리즈 빌드 (Release Build)
+### 빌드 옵션 (Build Options)
 ```bash
 chmod +x build.sh
-./build.sh
+./build.sh                 # 릴리즈 빌드 (기본값, build/UsageMonitor.app)
+./build.sh debug           # 디버그 빌드 (-Onone -g -D DEBUG, strip 생략)
+./build.sh release --dmg   # 릴리즈 빌드 + DMG 패키징 (build/UsageMonitor.dmg)
+./build.sh debug --dmg     # 디버그 빌드 + DMG 패키징
 open build/UsageMonitor.app
 ```
 
@@ -56,7 +59,7 @@ swiftc Sources/Models.swift Sources/UsageParser.swift Tests/ParserTests.swift -o
 │   ├── Models.swift          # 데이터 모델 및 AIProvider 정의
 │   ├── UsageParser.swift     # CLI 출력 파서
 │   ├── UsageService.swift    # 백그라운드 CLI 실행, 타이머, 로그인 자동 실행 관리
-│   ├── MenuBarView.swift     # SwiftUI 2열 팝오버 UI
+│   ├── MenuBarView.swift     # SwiftUI 적응형 팝오버 UI
 │   └── UsageMonitorApp.swift # AppKit NSStatusBar + NSPopover 진입점
 ├── Tests/
 │   └── ParserTests.swift     # 파서 단위 테스트
@@ -64,7 +67,7 @@ swiftc Sources/Models.swift Sources/UsageParser.swift Tests/ParserTests.swift -o
 │   ├── AppIcon.icns          # macOS 앱 아이콘 (Tri-Arc Pulse)
 │   └── LogoMark.png          # 단색 템플릿 로고
 ├── logo_concepts/            # SVG 로고 콘셉트 및 마스터 파일
-├── build.sh                  # 릴리즈 빌드 스크립트
+├── build.sh                  # Release/Debug 빌드 및 DMG 패키징 스크립트
 └── README.md
 ```
 
@@ -89,7 +92,10 @@ swiftc Sources/Models.swift Sources/UsageParser.swift Tests/ParserTests.swift -o
 ```bash
 # Build & launch app
 chmod +x build.sh
-./build.sh
+./build.sh                 # Release build (default, build/UsageMonitor.app)
+./build.sh debug           # Debug build (-Onone -g -D DEBUG, unstripped)
+./build.sh release --dmg   # Release build + DMG package (build/UsageMonitor.dmg)
+./build.sh debug --dmg     # Debug build + DMG package
 open build/UsageMonitor.app
 
 # Run parser tests
@@ -106,4 +112,4 @@ swiftc Sources/Models.swift Sources/UsageParser.swift Tests/ParserTests.swift -o
 - `Sources/MenuBarView.swift` — SwiftUI adaptive popover UI
 - `Sources/UsageMonitorApp.swift` — AppKit `NSStatusBar` & `NSPopover` entry point
 - `Tests/ParserTests.swift` — Unit tests for CLI parsers
-- `build.sh` — Release `.app` build script
+- `build.sh` — Release/Debug `.app` build & DMG packaging script
